@@ -45,8 +45,10 @@ nav .links a:hover{color:var(--ink)}
 .facts b{display:block;font:800 clamp(24px,3vw,32px)/1.1 Rubik,sans-serif;color:var(--ink);white-space:nowrap}
 .shelf{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;margin-top:clamp(28px,4vw,48px);padding-bottom:clamp(28px,4vw,56px)}
 .shelf a{position:relative;border-radius:14px;overflow:hidden;text-decoration:none;background:#000}
-.shelf img{width:100%;height:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .5s}
-.shelf a:hover img{transform:scale(1.03)}
+.shelf a{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out,box-shadow .25s}
+.shelf a:hover{box-shadow:0 18px 40px -18px rgba(0,0,0,.55)}
+.shelf img,.shelf video{width:100%;height:100%;aspect-ratio:16/9;object-fit:cover;display:block;transition:transform .5s}
+.shelf a:hover video{transform:scale(1.03)}
 .shelf span{position:absolute;left:12px;bottom:12px;background:var(--bg);color:var(--ink);padding:6px 12px;border-radius:8px;font-weight:600;font-size:14px}
 .band{padding-block:clamp(36px,5vw,72px)}
 .coral{background:var(--coral);color:var(--onc)}
@@ -66,7 +68,7 @@ nav .links a:hover{color:var(--ink)}
 .gal{position:relative}
 .track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:14px;scrollbar-width:none}
 .track::-webkit-scrollbar{display:none}
-.track img{flex:0 0 100%;width:100%;aspect-ratio:16/9;object-fit:cover;scroll-snap-align:start;border-radius:14px;background:#000}
+.track>*{flex:0 0 100%;width:100%;aspect-ratio:16/9;object-fit:cover;scroll-snap-align:start;border-radius:14px;background:#000;display:block}
 .gal .ctl{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14px;color:var(--soft)}
 .gal .ctl div{display:flex;gap:8px}
 .gal button{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font:700 18px Inter,sans-serif;cursor:pointer}
@@ -91,43 +93,99 @@ footer .btn{border-color:var(--bg);color:var(--bg)}
 footer .btn.main{color:var(--onc);border-color:var(--coral)}
 footer .mail{font-size:18px;margin:16px 0 0}
 footer small{display:block;margin-top:32px;opacity:.7}
+.side{display:grid;gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;font-size:14px}
+.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.p1{font:700 12px Rubik,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--coral)}
+.status{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:13px}
+.status i{width:9px;height:9px;border-radius:50%;background:#3ccf6e;box-shadow:0 0 0 0 rgba(60,207,110,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(60,207,110,0)}100%{box-shadow:0 0 0 0 rgba(60,207,110,0)}}
+.card dl{margin:0;display:grid;gap:6px}
+.card dl div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px}
+.card dt{color:var(--soft)}
+.card dd{margin:0;font-weight:600}
+.quest{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;margin-top:14px;font-size:13px;color:var(--soft)}
+.quest b{grid-column:1/-1;height:8px;border-radius:99px;background:var(--line);position:relative;overflow:hidden}
+.quest b::after{content:"";position:absolute;inset:0;width:calc(var(--q)*100%);background:var(--coral);border-radius:inherit}.yt button{position:relative;display:block;width:100%;padding:0;border:0;border-radius:14px;overflow:hidden;background:#000;cursor:pointer;aspect-ratio:16/9}.yt img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.yt button:hover img{transform:scale(1.03)}.yt .play{position:absolute;inset:0;margin:auto;width:72px;height:72px;border-radius:50%;background:var(--coral);box-shadow:0 10px 30px -8px rgba(0,0,0,.6)}.yt .play::after{content:"";position:absolute;left:29px;top:22px;border-left:22px solid var(--onc);border-top:14px solid transparent;border-bottom:14px solid transparent}.yt button:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}.yt iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;display:block}
+/* game layer: XP bar, achievements, reveal */
+.xp{position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:var(--coral);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+nav{position:sticky}
+.trophy{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 13px Inter,sans-serif;cursor:pointer;font-variant-numeric:tabular-nums}
+.trophy svg{width:15px;height:15px;fill:var(--coral)}
+.trophy:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+.ach{position:fixed;right:16px;top:64px;z-index:9;width:min(320px,calc(100vw - 32px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 20px 50px -20px rgba(0,0,0,.5)}
+.ach[hidden]{display:none}
+.ach h2{font-size:18px;margin-bottom:8px}
+.ach ul{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}
+.ach li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:center;font-size:14px;color:var(--soft)}
+.ach li b{display:block;color:var(--ink);font-weight:600}
+.ach li i{width:28px;height:28px;border-radius:8px;background:var(--panel);border:1px dashed var(--line)}
+.ach li.on i{background:var(--coral);border:0;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
+.ach li:not(.on) b{color:var(--soft)}
+.ach .off{background:none;border:0;padding:6px 0;color:var(--soft);font:13px Inter,sans-serif;text-decoration:underline;cursor:pointer}
+.toasts{position:fixed;left:16px;bottom:16px;z-index:9;display:grid;gap:8px;pointer-events:none}
+.toast{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:center;background:var(--ink);color:var(--bg);padding:10px 16px 10px 10px;border-radius:12px;font-size:14px;max-width:min(360px,calc(100vw - 32px));box-shadow:0 14px 30px -12px rgba(0,0,0,.5);animation:pop .35s ease-out}
+.toast i{width:36px;height:36px;border-radius:9px;background:var(--coral);box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
+.toast small{display:block;opacity:.7;font-size:12px;letter-spacing:.04em}
+.toast.out{opacity:0;transform:translateY(8px);transition:.3s}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.96)}}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease-out,transform .6s ease-out}
+.js .rv.in{opacity:1;transform:none}
+.px{position:fixed;top:-12px;width:10px;height:10px;z-index:10;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+:root.game-off .trophy,:root.game-off .xp{display:none}
 @media(max-width:760px){.top,.shelf,.proj,.about{grid-template-columns:minmax(0,1fr)}.proj:nth-of-type(even) .art{order:0}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shelf img,.btn{transition:none}.btn:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shelf img,.shelf video,.shelf a,.btn{transition:none}.btn:hover{transform:none}.js .rv{opacity:1;transform:none;transition:none}.toast{animation:none}.status i{animation:none}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Andy Torchinsky Landau</b><div class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></div></div></nav>
+<nav><div class="wrap"><b id="me">Andy Torchinsky Landau</b><div class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><button class="trophy" id="trophy" type="button" aria-expanded="false" aria-controls="ach" title="Achievements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v2h4v3a5 5 0 0 1-5 5h-.3A5 5 0 0 1 13 15.9V18h3v3H8v-3h3v-2.1A5 5 0 0 1 8.3 13H8a5 5 0 0 1-5-5V5h4V3Zm10 4v4a3 3 0 0 0 2-3V7h-2ZM5 7v1a3 3 0 0 0 2 3V7H5Z"/></svg><span id="score">0/6</span></button></div></div><div class="xp" id="xp" aria-hidden="true"></div></nav>
+<div class="ach" id="ach" hidden role="dialog" aria-label="Achievements"><h2>Achievements</h2><ul id="achlist"></ul><button class="off" id="gameoff" type="button">Hide achievements</button></div>
+<div class="toasts" role="status" aria-live="polite"></div>
 
 <header class="hero"><div class="wrap">
   <div class="top">
     <div>
       <h1>Games, from paper to playable.</h1>
-      <p class="lede"><strong>Andy Torchinsky Landau</strong>, game designer and producer from Buenos Aires. I design mechanics and levels, lead the teams that build them, and when the project needs it, I open Unity and code it myself.</p>
+      <p class="lede"><strong>Andy Torchinsky Landau</strong>, game designer and producer from Buenos Aires, Argentina. I design mechanics and levels, lead the teams that build them, and when the project needs it, I open Unity and code it myself.</p>
       <div class="btns">
         <a class="btn main" href="#work">See my work</a>
         <a class="btn" href="https://www.linkedin.com/in/andy-torchinsky-landau/">LinkedIn</a>
         <a class="btn" href="https://github.com/AndyTorchi">GitHub</a>
       </div>
     </div>
+    <div class="side">
+    <aside class="card rv" aria-label="Profile">
+      <div class="card-top"><span class="p1">Profile</span><span class="status"><i></i>Open to work</span></div>
+      <dl>
+        <div><dt>Class</dt><dd>Game Designer · Producer</dd></div>
+        <div><dt>Skill tree</dt><dd>Unity / C#</dd></div>
+        <div><dt>Base</dt><dd>Buenos Aires, Argentina · GMT-3 · remote</dd></div>
+        <div><dt>Work rights</dt><dd>Argentina + EU</dd></div>
+        <div><dt>Languages</dt><dd>ES native · EN fluent · PT basic</dd></div>
+      </dl>
+      <div class="quest"><span>Current quest: B.A. in Video Game Production</span><span>Dec 2026</span><b style="--q:.95"></b></div>
+    </aside>
     <ul class="facts">
-      <li><b>10 → 120+</b>Blue Gravity's growth while I was one of its first producers</li>
-      <li><b>Aug 2026</b>Little Sim World released on Steam</li>
-      <li><b>4+ years</b>in games: production, design and Unity/C#</li>
+      <li class="rv"><b>10 → <span data-n="120">120</span>+</b>Blue Gravity's growth while I was one of its first producers</li>
+      <li class="rv"><b>Aug 2026</b>Little Sim World released on Steam</li>
+      <li class="rv"><b><span data-n="4">4</span>+ years</b>in games: production, design and Unity/C#</li>
     </ul>
+    </div>
   </div>
   <div class="shelf">
-    <a href="#lsw"><img src="img/lsw-hero.jpg" alt="Little Sim World: a top-down cozy home with a kitchen, bedroom and garden"><span>Little Sim World</span></a>
-    <a href="#snxl"><img src="img/snxl-hero.jpg" alt="SkateNation XL: a skater doing a kickflip in an indoor skatepark"><span>SkateNation XL</span></a>
+    <a href="#lsw"><video class="clip" src="img/lsw-clip.mp4" poster="img/lsw-hero.jpg" muted loop playsinline preload="metadata" aria-label="Little Sim World gameplay: decorating a home and meeting the locals"></video><span>Little Sim World</span></a>
+    <a href="#snxl"><video class="clip" src="img/snxl-clip.mp4" poster="img/snxl-hero.jpg" muted loop playsinline preload="metadata" aria-label="SkateNation XL gameplay: skaters chaining tricks across different parks"></video><span>SkateNation XL</span></a>
   </div>
 </div></header>
 
 <section class="band coral" id="work"><div class="wrap">
   <h2>Selected work</h2>
-  <p>Two Steam games I designed at Blue Gravity Studios, then the projects where I also wrote the code: an AR game, a VR game made with my students, and internal tools.</p>
+  <p>Two Steam games I designed at Blue Gravity Studios, then the projects where I also wrote the code: an AR game, a VR game made with my students and a classroom tool, plus a twin-stick shooter.</p>
 </div></section>
 
 <main class="wrap">
-  <article class="proj" id="lsw">
+  <article class="proj rv" id="lsw">
     <div class="art"><div class="gal" data-g="lsw"></div></div>
     <div>
       <h3>Little Sim World</h3>
@@ -143,7 +201,7 @@ footer small{display:block;margin-top:32px;opacity:.7}
     </div>
   </article>
 
-  <article class="proj" id="snxl">
+  <article class="proj rv" id="snxl">
     <div class="art"><div class="gal" data-g="snxl"></div></div>
     <div>
       <h3>SkateNation XL</h3>
@@ -159,7 +217,7 @@ footer small{display:block;margin-top:32px;opacity:.7}
     </div>
   </article>
 
-  <article class="proj" id="ar">
+  <article class="proj rv" id="ar">
     <div class="art"><div class="ill"><svg viewBox="0 0 480 270" role="img" aria-label="Illustration of a phone camera view of a street with a GPS pin and a pet to rescue">
       <rect width="480" height="270" fill="#bfe3f2"/><path d="M0 190 L480 160 L480 270 L0 270Z" fill="#8cc07a"/><path d="M150 270 L230 170 L270 170 L330 270Z" fill="#d8d2c4"/>
       <g fill="#e9e4da"><rect x="20" y="80" width="90" height="115"/><rect x="370" y="60" width="95" height="110"/></g><g fill="#c9c2b4"><rect x="20" y="80" width="90" height="12"/><rect x="370" y="60" width="95" height="12"/></g>
@@ -185,7 +243,7 @@ footer small{display:block;margin-top:32px;opacity:.7}
     </div>
   </article>
 
-  <article class="proj" id="vr">
+  <article class="proj rv" id="vr">
     <div class="art"><div class="ill"><img src="img/ptf-1.jpg" alt="Andy guiding a student who is playing the VR game with a Quest headset"></div>
       <div class="pair"><img src="img/ptf-2.jpg" alt="A student playing Potenciá tu Futuro in VR"><img src="img/ptf-3.jpg" alt="Classroom demo with students taking turns in VR"></div>
       <p class="note">Demo for Fundación UOCRA students. Photos: Axel Lopez.</p></div>
@@ -202,7 +260,7 @@ footer small{display:block;margin-top:32px;opacity:.7}
     </div>
   </article>
 
-  <article class="proj" id="tools">
+  <article class="proj rv" id="tools">
     <div class="art"><div class="ill"><img class="logo" src="img/tar-logo.png" alt="TAR logo, light blue lettering with a yellow dot"></div><p class="note">TAR logo (Argentine version).</p></div>
     <div>
       <h3>TAR, classroom management app</h3>
@@ -217,7 +275,21 @@ footer small{display:block;margin-top:32px;opacity:.7}
     </div>
   </article>
 
-  <p class="also">Also worked on: <b>BYORacer</b>, a 3D racing game built around custom vehicles, and <b>Goober</b>, a fast-paced twin-stick shooter.</p>
+  <article class="proj rv" id="goober">
+    <div class="art"><div class="yt"><button type="button" data-yt="KJsFClQimW0" aria-label="Play Goober gameplay video"><img src="https://i.ytimg.com/vi/KJsFClQimW0/hqdefault.jpg" alt="Goober gameplay: a neon dungeon full of enemies and laser beams" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><p class="note">Gameplay capture.</p></div>
+    <div>
+      <h3>Goober</h3>
+      <ul class="meta"><li class="role">Lead Game Designer &amp; Prototyper</li><li>Da Vinci school project</li><li>Unity · C#</li></ul>
+      <p>A fast-paced twin-stick shooter: fight through neon dungeon rooms while enemies and laser hazards close in, and push your score as high as it will go. Made with a student team during my associate degree in game development at Escuela Da Vinci.</p>
+      <h4>What I did</h4>
+      <ul class="did">
+        <li>Lead game designer of the student team, owning the design from concept to playable build.</li>
+        <li>Prototyped the mechanics myself in Unity/C# so the team could play and tune ideas early.</li>
+      </ul>
+    </div>
+  </article>
+
+  <p class="also">Also worked on: <b>Snappy</b>, a Worms-style artillery game where I was main game designer (cancelled before release), and <b>BYORacer</b>, a 3D racing game built around custom vehicles.</p>
 </main>
 
 <section class="band" id="about" style="background:var(--panel)"><div class="wrap about">
@@ -233,7 +305,7 @@ footer small{display:block;margin-top:32px;opacity:.7}
       <li><time>2024 – 2025</time><span><b>Puerta 18, TecnoKids</b> · Programming teacher</span></li>
     </ul>
   </div>
-  <div class="skills">
+  <div class="skills rv">
     <div><h3>Production</h3><p>Roadmaps, scheduling, team leadership, hiring and onboarding, stakeholder reporting, QA.</p></div>
     <div><h3>Design</h3><p>Game design documents, core loops, per-mechanic specs, balancing, playtesting.</p></div>
     <div><h3>Code</h3><p>Unity, C#, AR (camera + GPS), VR, JavaScript, Electron, HTML/CSS, Python, SQL, Git.</p></div>
@@ -245,7 +317,7 @@ footer small{display:block;margin-top:32px;opacity:.7}
   <div class="row">
     <div>
       <h2>Hiring a game designer or producer?</h2>
-      <p class="mail">andytorchi@gmail.com · Buenos Aires (GMT-3) · open to remote</p>
+      <p class="mail">andytorchi@gmail.com · Buenos Aires, Argentina (GMT-3) · open to remote</p>
     </div>
     <div class="btns">
       <button class="btn main" id="copy" type="button">Copy email</button>
@@ -253,33 +325,143 @@ footer small{display:block;margin-top:32px;opacity:.7}
       <a class="btn" href="https://github.com/AndyTorchi">GitHub</a>
     </div>
   </div>
-  <small>Game screenshots from each title's Steam store page.</small>
+  <small>Game footage and screenshots from each title's Steam store page. Psst: try the Konami code.</small>
 </div></footer>
 
 <script>
 {
-  const G = {
-    lsw: [['lsw-1','Little Sim World screenshot 1'],['lsw-2','Little Sim World screenshot 2'],['lsw-3','Little Sim World screenshot 3'],['lsw-4','Little Sim World screenshot 4']],
-    snxl: [['snxl-1','SkateNation XL screenshot 1'],['snxl-2','SkateNation XL screenshot 2'],['snxl-3','SkateNation XL screenshot 3'],['snxl-4','SkateNation XL screenshot 4']]
+  document.documentElement.classList.add('js');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+  /* achievements */
+  const A = [
+    ['start', 'Press Start', 'Jump into the work'],
+    ['explorer', 'Explorer', 'See every project'],
+    ['shutter', 'Photo Mode', 'Flip through a gallery'],
+    ['lore', 'Lore Reader', 'Read the About section'],
+    ['contact', 'Party Invite', 'Copy the email'],
+    ['secret', 'Old School', 'Find the secret']
+  ];
+  let got = new Set(JSON.parse(localStorage.getItem('ach') || '[]').filter(k => A.some(a => a[0] === k)));
+  const root = document.documentElement;
+  if (localStorage.getItem('gameoff') === '1') root.classList.add('game-off');
+  const list = $('#achlist'), score = $('#score'), toasts = $('.toasts');
+  const draw = () => {
+    list.innerHTML = A.map(([k, n, d]) => '<li class="' + (got.has(k) ? 'on' : '') + '"><i></i><span><b>' + n + '</b>' + d + '</span></li>').join('');
+    score.textContent = got.size + '/' + A.length;
   };
-  for (const el of document.querySelectorAll('.gal')) {
+  const toast = (title, sub) => {
+    if (root.classList.contains('game-off')) return;
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.innerHTML = '<i></i><span><small>' + sub + '</small><b>' + title + '</b></span>';
+    toasts.append(el);
+    setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 400); }, 3600);
+  };
+  const unlock = k => {
+    if (got.has(k)) return;
+    got.add(k); localStorage.setItem('ach', JSON.stringify([...got])); draw();
+    toast(A.find(a => a[0] === k)[1], 'ACHIEVEMENT UNLOCKED');
+    if (got.size === A.length) setTimeout(() => toast('100% complete. Let\u2019s talk: andytorchi@gmail.com', 'ALL ACHIEVEMENTS'), 1200);
+  };
+  draw();
+  const panel = $('#ach'), btn = $('#trophy');
+  btn.addEventListener('click', () => { panel.hidden = !panel.hidden; btn.setAttribute('aria-expanded', !panel.hidden); });
+  document.addEventListener('click', e => { if (!panel.hidden && !panel.contains(e.target) && !btn.contains(e.target)) { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.focus(); } });
+  $('#gameoff').addEventListener('click', () => { root.classList.add('game-off'); localStorage.setItem('gameoff', '1'); panel.hidden = true; });
+  $$('a[href="#work"]').forEach(a => a.addEventListener('click', () => unlock('start')));
+
+  /* XP bar */
+  const xp = $('#xp');
+  const bar = () => { const h = document.documentElement.scrollHeight - innerHeight; xp.style.setProperty('--p', h > 0 ? Math.min(1, scrollY / h) : 0); };
+  addEventListener('scroll', bar, { passive: true }); bar();
+
+  /* galleries: clip first, then screenshots */
+  const G = {
+    lsw: [['lsw-clip', 'Little Sim World gameplay clip'], ['lsw-1', 'Little Sim World screenshot 1'], ['lsw-2', 'Little Sim World screenshot 2'], ['lsw-3', 'Little Sim World screenshot 3'], ['lsw-4', 'Little Sim World screenshot 4']],
+    snxl: [['snxl-clip', 'SkateNation XL gameplay clip'], ['snxl-1', 'SkateNation XL screenshot 1'], ['snxl-2', 'SkateNation XL screenshot 2'], ['snxl-3', 'SkateNation XL screenshot 3'], ['snxl-4', 'SkateNation XL screenshot 4']]
+  };
+  for (const el of $$('.gal')) {
     const shots = G[el.dataset.g];
-    el.innerHTML = '<div class="track" tabindex="0">' + shots.map(([f, a]) => '<img loading="lazy" src="img/' + f + '.jpg" alt="' + a + '">').join('') + '</div>' +
-      '<div class="ctl"><span class="n">1 / ' + shots.length + '</span><div><button type="button" aria-label="Previous screenshot">‹</button><button type="button" aria-label="Next screenshot">›</button></div></div>';
+    el.innerHTML = '<div class="track" tabindex="0">' + shots.map(([f, a]) => f.endsWith('-clip')
+        ? '<video class="clip" src="img/' + f + '.mp4" poster="img/' + f + '.jpg" muted loop playsinline preload="none" aria-label="' + a + '"></video>'
+        : '<img loading="lazy" src="img/' + f + '.jpg" alt="' + a + '">').join('') + '</div>' +
+      '<div class="ctl"><span class="n">1 / ' + shots.length + '</span><div><button type="button" aria-label="Previous">\u2039</button><button type="button" aria-label="Next">\u203a</button></div></div>';
     const track = el.querySelector('.track'), n = el.querySelector('.n'), [prev, next] = el.querySelectorAll('button');
     const idx = () => Math.round(track.scrollLeft / track.clientWidth);
-    const go = i => { const imgs = track.children; i = (i + imgs.length) % imgs.length; track.scrollTo({ left: imgs[i].offsetLeft - track.offsetLeft, behavior: 'smooth' }); };
+    const go = i => { const it = track.children; i = (i + it.length) % it.length; track.scrollTo({ left: it[i].offsetLeft - track.offsetLeft, behavior: still ? 'auto' : 'smooth' }); };
     prev.addEventListener('click', () => go(idx() - 1));
     next.addEventListener('click', () => go(idx() + 1));
     track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(idx() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx() - 1); } });
-    track.addEventListener('scroll', () => { n.textContent = (idx() + 1) + ' / ' + shots.length; }, { passive: true });
+    track.addEventListener('scroll', () => { const i = idx(); n.textContent = (i + 1) + ' / ' + shots.length; if (i > 0) unlock('shutter'); }, { passive: true });
   }
-  const c = document.getElementById('copy');
+
+  /* clips play only while on screen, never with reduced motion */
+  const vio = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting && !still) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
+  }), { threshold: .4 });
+  $$('video.clip').forEach(v => vio.observe(v));
+
+  /* tilt on the hero cards */
+  if (!still && matchMedia('(hover: hover)').matches) $$('.shelf a').forEach(a => {
+    a.addEventListener('pointermove', e => { const r = a.getBoundingClientRect(); a.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 6 + 'deg'); a.style.setProperty('--rx', -((e.clientY - r.top) / r.height - .5) * 6 + 'deg'); });
+    a.addEventListener('pointerleave', () => { a.style.setProperty('--rx', '0deg'); a.style.setProperty('--ry', '0deg'); });
+  });
+
+  /* reveal, count-up, explorer, lore */
+  const seen = new Set();
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const t = e.target;
+    t.classList.add('in');
+    t.querySelectorAll('[data-n]').forEach(s => {
+      if (still || s.dataset.done) return; s.dataset.done = 1;
+      const to = +s.dataset.n, t0 = performance.now();
+      const step = now => { const p = Math.min(1, (now - t0) / 1100); s.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+    if (t.classList.contains('proj')) { seen.add(t.id); if (seen.size === $$('.proj').length) unlock('explorer'); }
+    if (t.id === 'about') unlock('lore');
+  }), { threshold: .1 });
+  $$('.rv').forEach(el => io.observe(el));
+  io.observe($('#about'));
+
+  /* YouTube: load the player only on click */
+  $$('.yt button').forEach(b => b.addEventListener('click', () => { const f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0'; f.title = 'Goober gameplay video'; f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true; b.replaceWith(f); }));
+
+  /* copy email */
+  const c = $('#copy');
   c.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText('andytorchi@gmail.com'); c.textContent = 'Copied'; }
     catch { c.textContent = 'andytorchi@gmail.com'; }
+    unlock('contact');
     setTimeout(() => { c.textContent = 'Copy email'; }, 2000);
   });
+
+  /* secret: Konami code, or tap the name 5 times */
+  const burst = () => {
+    unlock('secret');
+    if (still) return;
+    const cols = ['#ff5a3c', '#2f5bff', '#ffd23f', '#7ee08a', '#15161a'];
+    for (let i = 0; i < 70; i++) {
+      const p = document.createElement('i');
+      p.className = 'px';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.background = cols[i % cols.length];
+      p.style.animationDuration = 1.4 + Math.random() * 1.6 + 's';
+      p.style.animationDelay = Math.random() * .5 + 's';
+      document.body.append(p);
+      setTimeout(() => p.remove(), 3800);
+    }
+  };
+  const K = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+  let k = 0;
+  addEventListener('keydown', e => { const key = e.key.length === 1 ? e.key.toLowerCase() : e.key; k = key === K[k] ? k + 1 : (key === K[0] ? 1 : 0); if (k === K.length) { k = 0; burst(); } });
+  let taps = 0, tt;
+  $('#me').addEventListener('click', () => { taps++; clearTimeout(tt); tt = setTimeout(() => taps = 0, 1500); if (taps >= 5) { taps = 0; burst(); } });
 }
 </script>
 </body>
