@@ -107,41 +107,17 @@ footer small{display:block;margin-top:32px;opacity:.7}
 .quest{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;margin-top:14px;font-size:13px;color:var(--soft)}
 .quest b{grid-column:1/-1;height:8px;border-radius:99px;background:var(--line);position:relative;overflow:hidden}
 .quest b::after{content:"";position:absolute;inset:0;width:calc(var(--q)*100%);background:var(--coral);border-radius:inherit}.yt button{position:relative;display:block;width:100%;padding:0;border:0;border-radius:14px;overflow:hidden;background:#000;cursor:pointer;aspect-ratio:16/9}.yt img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.yt button:hover img{transform:scale(1.03)}.yt .play{position:absolute;inset:0;margin:auto;width:72px;height:72px;border-radius:50%;background:var(--coral);box-shadow:0 10px 30px -8px rgba(0,0,0,.6)}.yt .play::after{content:"";position:absolute;left:29px;top:22px;border-left:22px solid var(--onc);border-top:14px solid transparent;border-bottom:14px solid transparent}.yt button:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}.yt iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;display:block}
-/* game layer: XP bar, achievements, reveal */
+/* scroll bar, reveal */
 .xp{position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:var(--coral);transform-origin:0 50%;transform:scaleX(var(--p,0))}
 nav{position:sticky}
-.trophy{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 13px Inter,sans-serif;cursor:pointer;font-variant-numeric:tabular-nums}
-.trophy svg{width:15px;height:15px;fill:var(--coral)}
-.trophy:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
-.ach{position:fixed;right:16px;top:64px;z-index:9;width:min(320px,calc(100vw - 32px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 20px 50px -20px rgba(0,0,0,.5)}
-.ach[hidden]{display:none}
-.ach h2{font-size:18px;margin-bottom:8px}
-.ach ul{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}
-.ach li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:center;font-size:14px;color:var(--soft)}
-.ach li b{display:block;color:var(--ink);font-weight:600}
-.ach li i{width:28px;height:28px;border-radius:8px;background:var(--panel);border:1px dashed var(--line)}
-.ach li.on i{background:var(--coral);border:0;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
-.ach li:not(.on) b{color:var(--soft)}
-.ach .off{background:none;border:0;padding:6px 0;color:var(--soft);font:13px Inter,sans-serif;text-decoration:underline;cursor:pointer}
-.toasts{position:fixed;left:16px;bottom:16px;z-index:9;display:grid;gap:8px;pointer-events:none}
-.toast{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:center;background:var(--ink);color:var(--bg);padding:10px 16px 10px 10px;border-radius:12px;font-size:14px;max-width:min(360px,calc(100vw - 32px));box-shadow:0 14px 30px -12px rgba(0,0,0,.5);animation:pop .35s ease-out}
-.toast i{width:36px;height:36px;border-radius:9px;background:var(--coral);box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
-.toast small{display:block;opacity:.7;font-size:12px;letter-spacing:.04em}
-.toast.out{opacity:0;transform:translateY(8px);transition:.3s}
-@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.96)}}
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease-out,transform .6s ease-out}
 .js .rv.in{opacity:1;transform:none}
-.px{position:fixed;top:-12px;width:10px;height:10px;z-index:10;pointer-events:none;animation:fall linear forwards}
-@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
-:root.game-off .trophy,:root.game-off .xp{display:none}
 @media(max-width:760px){.top,.shelf,.proj,.about{grid-template-columns:minmax(0,1fr)}.proj:nth-of-type(even) .art{order:0}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shelf img,.shelf video,.shelf a,.btn{transition:none}.btn:hover{transform:none}.js .rv{opacity:1;transform:none;transition:none}.toast{animation:none}.status i{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shelf img,.shelf video,.shelf a,.btn{transition:none}.btn:hover{transform:none}.js .rv{opacity:1;transform:none;transition:none}.status i{animation:none}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b id="me">Andy Torchinsky Landau</b><div class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><button class="trophy" id="trophy" type="button" aria-expanded="false" aria-controls="ach" title="Achievements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v2h4v3a5 5 0 0 1-5 5h-.3A5 5 0 0 1 13 15.9V18h3v3H8v-3h3v-2.1A5 5 0 0 1 8.3 13H8a5 5 0 0 1-5-5V5h4V3Zm10 4v4a3 3 0 0 0 2-3V7h-2ZM5 7v1a3 3 0 0 0 2 3V7H5Z"/></svg><span id="score">0/6</span></button></div></div><div class="xp" id="xp" aria-hidden="true"></div></nav>
-<div class="ach" id="ach" hidden role="dialog" aria-label="Achievements"><h2>Achievements</h2><ul id="achlist"></ul><button class="off" id="gameoff" type="button">Hide achievements</button></div>
-<div class="toasts" role="status" aria-live="polite"></div>
+<nav><div class="wrap"><b id="me">Andy Torchinsky Landau</b><div class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></div></div><div class="xp" id="xp" aria-hidden="true"></div></nav>
 
 <header class="hero"><div class="wrap">
   <div class="top">
@@ -167,9 +143,9 @@ nav{position:sticky}
       <div class="quest"><span>Current quest: B.A. in Video Game Production</span><span>Dec 2026</span><b style="--q:.95"></b></div>
     </aside>
     <ul class="facts">
-      <li class="rv"><b>10 → <span data-n="120">120</span>+</b>Blue Gravity's growth while I was one of its first producers</li>
-      <li class="rv"><b>Aug 2026</b>Little Sim World released on Steam</li>
-      <li class="rv"><b><span data-n="4">4</span>+ years</b>in games: production, design and Unity/C#</li>
+      <li class="rv"><b>4+ years</b>making games as a designer, producer and Unity/C# developer</li>
+      <li class="rv"><b>2 games</b>on Steam: Little Sim World (released Aug 2026) and SkateNation XL</li>
+      <li class="rv"><b>10 → 120+</b>people at Blue Gravity Studios, the game studio I joined as one of its first producers</li>
     </ul>
     </div>
   </div>
@@ -325,7 +301,7 @@ nav{position:sticky}
       <a class="btn" href="https://github.com/AndyTorchi">GitHub</a>
     </div>
   </div>
-  <small>Game footage and screenshots from each title's Steam store page. Psst: try the Konami code.</small>
+  <small>Game footage and screenshots from each title's Steam store page.</small>
 </div></footer>
 
 <script>
@@ -333,45 +309,6 @@ nav{position:sticky}
   document.documentElement.classList.add('js');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-
-  /* achievements */
-  const A = [
-    ['start', 'Press Start', 'Jump into the work'],
-    ['explorer', 'Explorer', 'See every project'],
-    ['shutter', 'Photo Mode', 'Flip through a gallery'],
-    ['lore', 'Lore Reader', 'Read the About section'],
-    ['contact', 'Party Invite', 'Copy the email'],
-    ['secret', 'Old School', 'Find the secret']
-  ];
-  let got = new Set(JSON.parse(localStorage.getItem('ach') || '[]').filter(k => A.some(a => a[0] === k)));
-  const root = document.documentElement;
-  if (localStorage.getItem('gameoff') === '1') root.classList.add('game-off');
-  const list = $('#achlist'), score = $('#score'), toasts = $('.toasts');
-  const draw = () => {
-    list.innerHTML = A.map(([k, n, d]) => '<li class="' + (got.has(k) ? 'on' : '') + '"><i></i><span><b>' + n + '</b>' + d + '</span></li>').join('');
-    score.textContent = got.size + '/' + A.length;
-  };
-  const toast = (title, sub) => {
-    if (root.classList.contains('game-off')) return;
-    const el = document.createElement('div');
-    el.className = 'toast';
-    el.innerHTML = '<i></i><span><small>' + sub + '</small><b>' + title + '</b></span>';
-    toasts.append(el);
-    setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 400); }, 3600);
-  };
-  const unlock = k => {
-    if (got.has(k)) return;
-    got.add(k); localStorage.setItem('ach', JSON.stringify([...got])); draw();
-    toast(A.find(a => a[0] === k)[1], 'ACHIEVEMENT UNLOCKED');
-    if (got.size === A.length) setTimeout(() => toast('100% complete. Let\u2019s talk: andytorchi@gmail.com', 'ALL ACHIEVEMENTS'), 1200);
-  };
-  draw();
-  const panel = $('#ach'), btn = $('#trophy');
-  btn.addEventListener('click', () => { panel.hidden = !panel.hidden; btn.setAttribute('aria-expanded', !panel.hidden); });
-  document.addEventListener('click', e => { if (!panel.hidden && !panel.contains(e.target) && !btn.contains(e.target)) { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); } });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.focus(); } });
-  $('#gameoff').addEventListener('click', () => { root.classList.add('game-off'); localStorage.setItem('gameoff', '1'); panel.hidden = true; });
-  $$('a[href="#work"]').forEach(a => a.addEventListener('click', () => unlock('start')));
 
   /* XP bar */
   const xp = $('#xp');
@@ -395,7 +332,7 @@ nav{position:sticky}
     prev.addEventListener('click', () => go(idx() - 1));
     next.addEventListener('click', () => go(idx() + 1));
     track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(idx() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx() - 1); } });
-    track.addEventListener('scroll', () => { const i = idx(); n.textContent = (i + 1) + ' / ' + shots.length; if (i > 0) unlock('shutter'); }, { passive: true });
+    track.addEventListener('scroll', () => { const i = idx(); n.textContent = (i + 1) + ' / ' + shots.length; }, { passive: true });
   }
 
   /* clips play only while on screen, never with reduced motion */
@@ -411,23 +348,13 @@ nav{position:sticky}
     a.addEventListener('pointerleave', () => { a.style.setProperty('--rx', '0deg'); a.style.setProperty('--ry', '0deg'); });
   });
 
-  /* reveal, count-up, explorer, lore */
-  const seen = new Set();
+  /* reveal on scroll */
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     const t = e.target;
     t.classList.add('in');
-    t.querySelectorAll('[data-n]').forEach(s => {
-      if (still || s.dataset.done) return; s.dataset.done = 1;
-      const to = +s.dataset.n, t0 = performance.now();
-      const step = now => { const p = Math.min(1, (now - t0) / 1100); s.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
-      requestAnimationFrame(step);
-    });
-    if (t.classList.contains('proj')) { seen.add(t.id); if (seen.size === $$('.proj').length) unlock('explorer'); }
-    if (t.id === 'about') unlock('lore');
   }), { threshold: .1 });
   $$('.rv').forEach(el => io.observe(el));
-  io.observe($('#about'));
 
   /* YouTube: load the player only on click */
   $$('.yt button').forEach(b => b.addEventListener('click', () => { const f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0'; f.title = 'Goober gameplay video'; f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true; b.replaceWith(f); }));
@@ -437,31 +364,9 @@ nav{position:sticky}
   c.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText('andytorchi@gmail.com'); c.textContent = 'Copied'; }
     catch { c.textContent = 'andytorchi@gmail.com'; }
-    unlock('contact');
     setTimeout(() => { c.textContent = 'Copy email'; }, 2000);
   });
 
-  /* secret: Konami code, or tap the name 5 times */
-  const burst = () => {
-    unlock('secret');
-    if (still) return;
-    const cols = ['#ff5a3c', '#2f5bff', '#ffd23f', '#7ee08a', '#15161a'];
-    for (let i = 0; i < 70; i++) {
-      const p = document.createElement('i');
-      p.className = 'px';
-      p.style.left = Math.random() * 100 + 'vw';
-      p.style.background = cols[i % cols.length];
-      p.style.animationDuration = 1.4 + Math.random() * 1.6 + 's';
-      p.style.animationDelay = Math.random() * .5 + 's';
-      document.body.append(p);
-      setTimeout(() => p.remove(), 3800);
-    }
-  };
-  const K = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
-  let k = 0;
-  addEventListener('keydown', e => { const key = e.key.length === 1 ? e.key.toLowerCase() : e.key; k = key === K[k] ? k + 1 : (key === K[0] ? 1 : 0); if (k === K.length) { k = 0; burst(); } });
-  let taps = 0, tt;
-  $('#me').addEventListener('click', () => { taps++; clearTimeout(tt); tt = setTimeout(() => taps = 0, 1500); if (taps >= 5) { taps = 0; burst(); } });
 }
 </script>
 </body>
