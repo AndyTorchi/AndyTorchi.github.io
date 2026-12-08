@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Andy Torchinsky Landau Portfolio</title>
+<meta name="claude:search" content="A game designer and producer's portfolio site: shipped and in-development games with screenshots, the role played on each, AR and VR projects and internal tools. Visitors scroll through project cards with image galleries and contact links. Bold coral and ink look, like a game press kit or level-select screen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, but a hiring page: confident, tidy, game-studio press kit
+   IDEA a level-select screen: each project is a level with its art, role and what I did
+   PICTURE real Steam screenshots as the hero shelf; drawn illustrations for unreleased work
+   COLOUR coral #ff5a3c dominant fields, ink #15161a, cobalt #2f5bff accent; white ground, ink at night
+   TYPE Rubik 800 display + Inter text
+   LAYOUT title across top, screenshot shelf beneath full width; projects as alternating art/text bands; stack under 760px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15161a);--ink:light-dark(#15161a,#f3f2ef);--soft:light-dark(#5a5d66,#b4b6bd);--panel:light-dark(#f4f3f0,#1f2026);--line:light-dark(#e2e0db,#2e3038);--coral:#ff5a3c;--cobalt:light-dark(#2f5bff,#7d97ff);--onc:#15161a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Rubik,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;min-height:56px}
+nav b{font-family:Rubik,sans-serif;font-weight:700}
+nav .links{display:flex;flex-wrap:wrap;gap:4px 20px}
+nav .links a{text-decoration:none;color:var(--soft);font-weight:600;padding:10px 0}
+nav .links a:hover{color:var(--ink)}
+.hero{padding-block:clamp(28px,5vw,64px) 0}
+.hero h1{font-size:clamp(40px,7vw,76px);font-weight:800}
+.hero .lede{font-size:clamp(17px,2vw,21px);max-width:44ch;margin:16px 0 24px;color:var(--soft)}
+.hero .lede strong{color:var(--ink);font-weight:600}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.btn.main{background:var(--coral);border-color:var(--coral);color:var(--onc)}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,.gal button:focus-visible,nav a:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.facts li{border-top:3px solid var(--coral);padding-top:8px;font-size:14px;color:var(--soft)}
+.facts b{display:block;font:800 clamp(24px,3vw,32px)/1.1 Rubik,sans-serif;color:var(--ink);white-space:nowrap}
+.shelf{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;margin-top:clamp(28px,4vw,48px);padding-bottom:clamp(28px,4vw,56px)}
+.shelf a{position:relative;border-radius:14px;overflow:hidden;text-decoration:none;background:#000}
+.shelf img{width:100%;height:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .5s}
+.shelf a:hover img{transform:scale(1.03)}
+.shelf span{position:absolute;left:12px;bottom:12px;background:var(--bg);color:var(--ink);padding:6px 12px;border-radius:8px;font-weight:600;font-size:14px}
+.band{padding-block:clamp(36px,5vw,72px)}
+.coral{background:var(--coral);color:var(--onc)}
+.coral .wrap>h2{font-size:clamp(32px,5vw,52px)}
+.coral .wrap>p{max-width:60ch;margin:12px 0 0;font-size:17px}
+.proj{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px clamp(24px,4vw,56px);align-items:start;padding-block:clamp(36px,5vw,64px);border-bottom:1px solid var(--line)}
+.proj:nth-of-type(even) .art{order:2}
+.proj h3{font-size:clamp(28px,3.6vw,40px);font-weight:800}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px;padding:0;list-style:none}
+.meta li{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:3px 10px;font-size:14px;white-space:nowrap}
+.meta li.role{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.proj p{margin:0 0 12px;color:var(--soft);max-width:62ch}
+.proj h4{margin:16px 0 6px;font:700 15px Rubik,sans-serif}
+.proj ul.did{margin:0;padding-left:20px}
+.proj ul.did li{margin:4px 0}
+.proj .btns{margin-top:18px}
+.gal{position:relative}
+.track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:14px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track img{flex:0 0 100%;width:100%;aspect-ratio:16/9;object-fit:cover;scroll-snap-align:start;border-radius:14px;background:#000}
+.gal .ctl{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14px;color:var(--soft)}
+.gal .ctl div{display:flex;gap:8px}
+.gal button{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font:700 18px Inter,sans-serif;cursor:pointer}
+.ill{border-radius:14px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+.ill svg,.ill img{display:block;width:100%;height:auto}.ill img.logo{background:#fff}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.pair img{width:100%;border-radius:10px;display:block}
+.note{font-size:13px;color:var(--soft);margin-top:8px}
+.also{padding-block:28px;color:var(--soft)}
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px clamp(24px,4vw,56px)}
+.about h2{font-size:clamp(32px,4.5vw,48px);margin-bottom:16px}
+.about p{margin:0 0 12px;max-width:62ch}
+.skills{display:grid;gap:14px}
+.skills div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.skills h3{font-size:16px;margin-bottom:6px}
+.skills p{margin:0;color:var(--soft);font-size:15px}
+.tl{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
+.tl li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px}
+.tl time{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--soft);font-size:14px;padding-top:2px}
+footer{background:var(--ink);color:var(--bg)}
+footer h2{font-size:clamp(32px,5vw,56px);max-width:16ch}
+footer .row{display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between;align-items:end}
+footer .btn{border-color:var(--bg);color:var(--bg)}
+footer .btn.main{color:var(--onc);border-color:var(--coral)}
+footer .mail{font-size:18px;margin:16px 0 0}
+footer small{display:block;margin-top:32px;opacity:.7}
+@media(max-width:760px){.top,.shelf,.proj,.about{grid-template-columns:minmax(0,1fr)}.proj:nth-of-type(even) .art{order:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shelf img,.btn{transition:none}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Andy Torchinsky Landau</b><div class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></div></div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Games, from paper to playable.</h1>
+      <p class="lede"><strong>Andy Torchinsky Landau</strong>, game designer and producer from Buenos Aires. I design mechanics and levels, lead the teams that build them, and when the project needs it, I open Unity and code it myself.</p>
+      <div class="btns">
+        <a class="btn main" href="#work">See my work</a>
+        <a class="btn" href="https://www.linkedin.com/in/andy-torchinsky-landau/">LinkedIn</a>
+        <a class="btn" href="https://github.com/AndyTorchi">GitHub</a>
+      </div>
+    </div>
+    <ul class="facts">
+      <li><b>10 → 120+</b>Blue Gravity's growth while I was one of its first producers</li>
+      <li><b>Aug 2026</b>Little Sim World released on Steam</li>
+      <li><b>4+ years</b>in games: production, design and Unity/C#</li>
+    </ul>
+  </div>
+  <div class="shelf">
+    <a href="#lsw"><img src="img/lsw-hero.jpg" alt="Little Sim World: a top-down cozy home with a kitchen, bedroom and garden"><span>Little Sim World</span></a>
+    <a href="#snxl"><img src="img/snxl-hero.jpg" alt="SkateNation XL: a skater doing a kickflip in an indoor skatepark"><span>SkateNation XL</span></a>
+  </div>
+</div></header>
+
+<section class="band coral" id="work"><div class="wrap">
+  <h2>Selected work</h2>
+  <p>Two Steam games I designed at Blue Gravity Studios, then the projects where I also wrote the code: an AR game, a VR game made with my students, and internal tools.</p>
+</div></section>
+
+<main class="wrap">
+  <article class="proj" id="lsw">
+    <div class="art"><div class="gal" data-g="lsw"></div></div>
+    <div>
+      <h3>Little Sim World</h3>
+      <ul class="meta"><li class="role">Lead Game Designer &amp; Producer</li><li>Blue Gravity Studios</li><li>2022 – 2024</li><li>PC · Mac</li></ul>
+      <p>A cozy 2D life sim: move to Little London, meet the locals, design your home and build a life, solo or in online co-op with up to 4 friends. Released on Steam in August 2026.</p>
+      <h4>What I did</h4>
+      <ul class="did">
+        <li>Led a team of artists, programmers and designers, keeping delivery on schedule.</li>
+        <li>Wrote the roadmap, core-loop documentation and a design doc per mechanic.</li>
+        <li>Owned game balancing and reported progress straight to the CEO.</li>
+      </ul>
+      <div class="btns"><a class="btn main" href="https://store.steampowered.com/app/1429880/">View on Steam</a><a class="btn" href="https://littlesimworld.com/">Website</a></div>
+    </div>
+  </article>
+
+  <article class="proj" id="snxl">
+    <div class="art"><div class="gal" data-g="snxl"></div></div>
+    <div>
+      <h3>SkateNation XL</h3>
+      <ul class="meta"><li class="role">Game Designer &amp; Level Designer</li><li>Blue Gravity Studios</li><li>2022 – 2024</li><li>PC</li></ul>
+      <p>An arcade skateboarding game in the spirit of the classics, set in spots inspired by real places, with an 8-player competitive Showdown mode. Published by MBS Studios.</p>
+      <h4>What I did</h4>
+      <ul class="did">
+        <li>Designed levels set in skate spots inspired by real places.</li>
+        <li>Designed and documented mechanics so art and code could build them without guesswork.</li>
+        <li>Tuned balance and moment-to-moment feel through continuous playtesting.</li>
+      </ul>
+      <div class="btns"><a class="btn main" href="https://store.steampowered.com/app/2629350/">View on Steam</a><a class="btn" href="https://x.com/skatenationxl">X / Twitter</a></div>
+    </div>
+  </article>
+
+  <article class="proj" id="ar">
+    <div class="art"><div class="ill"><svg viewBox="0 0 480 270" role="img" aria-label="Illustration of a phone camera view of a street with a GPS pin and a pet to rescue">
+      <rect width="480" height="270" fill="#bfe3f2"/><path d="M0 190 L480 160 L480 270 L0 270Z" fill="#8cc07a"/><path d="M150 270 L230 170 L270 170 L330 270Z" fill="#d8d2c4"/>
+      <g fill="#e9e4da"><rect x="20" y="80" width="90" height="115"/><rect x="370" y="60" width="95" height="110"/></g><g fill="#c9c2b4"><rect x="20" y="80" width="90" height="12"/><rect x="370" y="60" width="95" height="12"/></g>
+      <g fill="#7fb6cf"><rect x="35" y="105" width="22" height="22"/><rect x="72" y="105" width="22" height="22"/><rect x="388" y="88" width="22" height="22"/><rect x="425" y="88" width="22" height="22"/></g>
+      <rect x="160" y="18" width="160" height="240" rx="22" fill="#15161a"/><rect x="170" y="34" width="140" height="210" rx="12" fill="#9fd3e8"/>
+      <path d="M170 176 L310 164 L310 232 Q310 244 298 244 L182 244 Q170 244 170 232Z" fill="#7cb56a"/><path d="M218 244 L236 180 L250 180 L270 244Z" fill="#d8d2c4"/>
+      <ellipse cx="243" cy="200" rx="26" ry="6" fill="#000" opacity=".2"/>
+      <g transform="translate(222 160)"><ellipse cx="21" cy="30" rx="20" ry="14" fill="#f0a35b"/><circle cx="38" cy="18" r="12" fill="#f0a35b"/><path d="M31 9 L34 0 L40 8Z M41 8 L47 0 L48 11Z" fill="#c97a3a"/><circle cx="42" cy="17" r="2" fill="#15161a"/><path d="M2 26 Q-6 18 0 12" stroke="#f0a35b" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+      <g transform="translate(225 62)"><path d="M18 0 C30 0 36 9 36 18 C36 30 18 48 18 48 C18 48 0 30 0 18 C0 9 6 0 18 0Z" fill="#ff5a3c"/><circle cx="18" cy="17" r="7" fill="#fff"/></g>
+      <rect x="182" y="42" width="58" height="16" rx="8" fill="#15161a" opacity=".75"/><text x="211" y="54" text-anchor="middle" font-size="10" font-family="Inter,sans-serif" fill="#fff">GPS 12 m</text>
+      <g stroke="#fff" stroke-width="3" fill="none" opacity=".9"><path d="M180 70 v-14 h14"/><path d="M300 70 v-14 h-14"/><path d="M180 222 v14 h14"/><path d="M300 222 v14 h-14"/></g>
+    </svg></div><p class="note">Illustration of the concept. Screenshots are under NDA.</p></div>
+    <div>
+      <h3>Patrulha Pet</h3>
+      <ul class="meta"><li class="role">Core Developer</li><li>ReBuild! Studio</li><li>2024 – 2026</li><li>Unity · C# · AR · GPS</li></ul>
+      <p>A location-based augmented reality game for a government-funded project in Brazil: players walk their city, find stranded pets through their phone camera and rescue them.</p>
+      <h4>What I did</h4>
+      <ul class="did">
+        <li>Core developer on the project in Unity/C#.</li>
+        <li>Combined the device camera, GPS location services and Unity's AR tools to place and track pets at real-world spots.</li>
+        <li>Turned the client's idea into scoped, documented features covering both code and design.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="proj" id="vr">
+    <div class="art"><div class="ill"><img src="img/ptf-1.jpg" alt="Andy guiding a student who is playing the VR game with a Quest headset"></div>
+      <div class="pair"><img src="img/ptf-2.jpg" alt="A student playing Potenciá tu Futuro in VR"><img src="img/ptf-3.jpg" alt="Classroom demo with students taking turns in VR"></div>
+      <p class="note">Demo for Fundación UOCRA students. Photos: Axel Lopez.</p></div>
+    <div>
+      <h3>Potenciá tu Futuro</h3>
+      <ul class="meta"><li class="role">Producer &amp; Unity Developer</li><li>Puerta 18</li><li>2025</li><li>Unity · VR</li></ul>
+      <p>"Boost your future": an educational VR game that introduces young people, through play, to the practices and steps of looking for a job. Built together with students who learned Unity in my course.</p>
+      <h4>What I did</h4>
+      <ul class="did">
+        <li>Led the student team from concept to a playable VR build.</li>
+        <li>Taught the Unity foundations the team needed, then produced and coded alongside them.</li>
+        <li>Represented Puerta 18 at Fundación UOCRA training events, guiding dozens of students through their first VR experience and collecting their feedback to improve the game.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="proj" id="tools">
+    <div class="art"><div class="ill"><img class="logo" src="img/tar-logo.png" alt="TAR logo, light blue lettering with a yellow dot"></div><p class="note">TAR logo (Argentine version).</p></div>
+    <div>
+      <h3>TAR, classroom management app</h3>
+      <ul class="meta"><li class="role">Developer</li><li>Independent, built for TUMO Buenos Aires</li><li>2026</li><li>Electron · JavaScript · Tampermonkey</li></ul>
+      <p>While leading Unity &amp; C# workshops at TUMO, a few of us on the teaching staff started building our own software to take repetitive work off the team. The main result is TAR, an independent project we made for TUMO's classrooms (not an official TUMO product): one place from which a teacher can follow what each student is doing on their computer, share resources, step in when someone needs help and manage the lab's machines.</p>
+      <h4>What I built</h4>
+      <ul class="did">
+        <li>TAR, an Electron app (JavaScript, HTML) that connects the lab's computers over the network, in the spirit of an RMM tool but built for a classroom.</li>
+        <li>Tampermonkey userscripts that scrape the data we need from TUMO's platforms and surface it for monitoring and coordination.</li>
+        <li>Used day to day by the teaching team. TAR now has its own visual identity.</li>
+      </ul>
+    </div>
+  </article>
+
+  <p class="also">Also worked on: <b>BYORacer</b>, a 3D racing game built around custom vehicles, and <b>Goober</b>, a fast-paced twin-stick shooter.</p>
+</main>
+
+<section class="band" id="about" style="background:var(--panel)"><div class="wrap about">
+  <div>
+    <h2>About me</h2>
+    <p>I work where design, production and code meet. At Blue Gravity Studios I joined as one of the first producers and helped the studio grow from 10 to more than 120 people: leading multidisciplinary teams, hiring producers and developers, and writing the documentation that kept projects aligned from concept to delivery.</p>
+    <p>Since then I've been building in Unity/C# myself, most recently location-based AR at ReBuild! Studio, and teaching game development at TUMO Buenos Aires, where groups of up to 14 teenagers go from idea to playable prototype.</p>
+    <p>I graduate with a Bachelor's in Video Game Production in December 2026. Spanish is my native language, I work in English every day, and I speak basic Portuguese.</p>
+    <ul class="tl">
+      <li><time>2026 –</time><span><b>TUMO Buenos Aires</b> · Workshop Lead, Game Development</span></li>
+      <li><time>2024 – 2026</time><span><b>ReBuild! Studio</b> · Unity Developer</span></li>
+      <li><time>2022 – 2024</time><span><b>Blue Gravity Studios</b> · Producer &amp; Game Designer</span></li>
+      <li><time>2024 – 2025</time><span><b>Puerta 18, TecnoKids</b> · Programming teacher</span></li>
+    </ul>
+  </div>
+  <div class="skills">
+    <div><h3>Production</h3><p>Roadmaps, scheduling, team leadership, hiring and onboarding, stakeholder reporting, QA.</p></div>
+    <div><h3>Design</h3><p>Game design documents, core loops, per-mechanic specs, balancing, playtesting.</p></div>
+    <div><h3>Code</h3><p>Unity, C#, AR (camera + GPS), VR, JavaScript, Electron, HTML/CSS, Python, SQL, Git.</p></div>
+    <div><h3>Teaching</h3><p>Unity, C# and Python courses for teens and adults; mentoring students to their first playable game.</p></div>
+  </div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+  <div class="row">
+    <div>
+      <h2>Hiring a game designer or producer?</h2>
+      <p class="mail">andytorchi@gmail.com · Buenos Aires (GMT-3) · open to remote</p>
+    </div>
+    <div class="btns">
+      <button class="btn main" id="copy" type="button">Copy email</button>
+      <a class="btn" href="https://www.linkedin.com/in/andy-torchinsky-landau/">LinkedIn</a>
+      <a class="btn" href="https://github.com/AndyTorchi">GitHub</a>
+    </div>
+  </div>
+  <small>Game screenshots from each title's Steam store page.</small>
+</div></footer>
+
+<script>
+{
+  const G = {
+    lsw: [['lsw-1','Little Sim World screenshot 1'],['lsw-2','Little Sim World screenshot 2'],['lsw-3','Little Sim World screenshot 3'],['lsw-4','Little Sim World screenshot 4']],
+    snxl: [['snxl-1','SkateNation XL screenshot 1'],['snxl-2','SkateNation XL screenshot 2'],['snxl-3','SkateNation XL screenshot 3'],['snxl-4','SkateNation XL screenshot 4']]
+  };
+  for (const el of document.querySelectorAll('.gal')) {
+    const shots = G[el.dataset.g];
+    el.innerHTML = '<div class="track" tabindex="0">' + shots.map(([f, a]) => '<img loading="lazy" src="img/' + f + '.jpg" alt="' + a + '">').join('') + '</div>' +
+      '<div class="ctl"><span class="n">1 / ' + shots.length + '</span><div><button type="button" aria-label="Previous screenshot">‹</button><button type="button" aria-label="Next screenshot">›</button></div></div>';
+    const track = el.querySelector('.track'), n = el.querySelector('.n'), [prev, next] = el.querySelectorAll('button');
+    const idx = () => Math.round(track.scrollLeft / track.clientWidth);
+    const go = i => { const imgs = track.children; i = (i + imgs.length) % imgs.length; track.scrollTo({ left: imgs[i].offsetLeft - track.offsetLeft, behavior: 'smooth' }); };
+    prev.addEventListener('click', () => go(idx() - 1));
+    next.addEventListener('click', () => go(idx() + 1));
+    track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(idx() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx() - 1); } });
+    track.addEventListener('scroll', () => { n.textContent = (idx() + 1) + ' / ' + shots.length; }, { passive: true });
+  }
+  const c = document.getElementById('copy');
+  c.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('andytorchi@gmail.com'); c.textContent = 'Copied'; }
+    catch { c.textContent = 'andytorchi@gmail.com'; }
+    setTimeout(() => { c.textContent = 'Copy email'; }, 2000);
+  });
+}
+</script>
+</body>
+</html>
